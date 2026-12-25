@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LEXFORGE: The Jurisverse — a futuristic Ghanaian legal education game. Think like a lawyer. Argue like an advocate. Master the law.">
+<meta name="theme-color" content="#070b1a">
+<title>LEXFORGE: The Jurisverse</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to game</a>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand" aria-label="Lexforge The Jurisverse">
+    <span class="brand-mark" aria-hidden="true">⚖</span>
+    <span><strong>LEXFORGE</strong><small>THE JURISVERSE · GHANA</small></span>
+  </div>
+  <div class="hud" role="status" aria-label="Player progress">
+    <span id="hud-name">Guest</span>
+    <span id="hud-rank">Legal Initiate</span>
+    <span class="xp-pill"><span id="hud-xp">0</span> XP</span>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Main">
+  <button data-view="nexus" class="nav-btn active">🌌 Nexus City</button>
+  <button data-view="campaign" class="nav-btn">🔥 Contract Forge</button>
+  <button data-view="missions" class="nav-btn">🎯 Missions</button>
+  <button data-view="dashboard" class="nav-btn">📊 Dashboard</button>
+  <button data-view="revision" class="nav-btn">🔁 Revision</button>
+  <button data-view="settings" class="nav-btn">⚙ Settings</button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <!-- Welcome / entry -->
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <p class="eyebrow">NEXUS CITY · CITY OF JUSTICE · JURISDICTION: GHANA 🇬🇭</p>
+    <h1 id="welcome-title">LEXFORGE<br><span>THE JURISVERSE</span></h1>
+    <p class="tagline">Think Like a Lawyer. Argue Like an Advocate. Master the Law.</p>
+    <p class="welcome-copy">Enter a futuristic legal civilisation. Investigate disputes, hunt cases, master statutes, argue before simulated judges and forge your way through Ghanaian Contract Law — one mission at a time.</p>
+    <form id="entry-form" class="entry-card">
+      <label for="player-name">Your advocate name</label>
+      <input id="player-name" name="player-name" type="text" maxlength="30" placeholder="e.g. Quicksilverr" autocomplete="nickname">
+      <button type="submit" class="btn primary big">▶ Enter the Jurisverse</button>
+      <button type="button" id="guest-btn" class="btn ghost big">Play as Guest</button>
+      <p class="fine">Progress saves on this device (localStorage). No account, no payment, works offline after loading.</p>
+    </form>
+    <p class="notice">🎓 Educational game. Fictional scenarios are labelled. This is not legal advice and game ranks are not professional qualifications.</p>
+  </section>
+
+  <!-- App views are rendered here by app.js -->
+  <section id="app" hidden aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>LEXFORGE v1 · Ghana jurisdiction · Authorities cited from well-established cases, the Contracts Act 1960 (Act 25) and the 1992 Constitution. Verify current law via GhaLII / official sources before exam or professional use.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
