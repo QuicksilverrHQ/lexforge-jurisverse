@@ -1,4 +1,4 @@
-/* LEXFORGE v1 — mobile-first, no external fonts/CDNs (low data, offline friendly) */
+/* LEXFORGE v2 — mobile-first, no external fonts/CDNs (low data, offline friendly) */
 :root{
   --bg:#070b1a; --bg2:#0b1226; --panel:#101830; --panel2:#162040;
   --ink:#eef2ff; --muted:#b9c4e6; --cyan:#35e0ff; --violet:#9b7bff;
@@ -88,3 +88,13 @@ body.large-text{font-size:118%}
 body.reduced-motion *{animation:none!important;transition:none!important}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .floaty{animation:floaty 4s ease-in-out infinite}
+
+/* v2 polish: holographic cards, champion row, focus glow */
+.card{transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 14px 36px rgba(53,224,255,.14)}
+.card.highlight{border-color:var(--gold);background:linear-gradient(160deg,rgba(245,196,81,.13),var(--panel))}
+tr.champion td{color:var(--gold);font-weight:800;background:rgba(245,196,81,.08)}
+.nav-btn:hover{border-color:var(--cyan)}
+.btn:active{transform:scale(.98)}
+.welcome h1{animation:floaty 5s ease-in-out infinite}
+@media(max-width:480px){.hud{font-size:.74rem}.brand small{display:none}main{padding:.75rem}}

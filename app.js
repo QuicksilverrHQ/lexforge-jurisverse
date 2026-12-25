@@ -1,6 +1,6 @@
 "use strict";
 /* ============================================================
-   LEXFORGE: THE JURISVERSE — MVP v1
+   LEXFORGE: THE JURISVERSE — v2 (Lessons 1–15, leaderboard, daily challenge)
    Plain HTML/CSS/JS. No frameworks, no CDNs, works offline.
    Quicksilverr: read top-to-bottom. DATA first, then STATE,
    then SCREENS (render functions), then GAME LOGIC.
@@ -26,8 +26,8 @@ const LOCATIONS = [
 ];
 
 /* ---------- DATA: Contract Forge 150-lesson architecture ----------
-   Ranges follow the 150-lesson syllabus. Only Lessons 1–5 are
-   playable in v1; the rest are honestly labelled locked. */
+   Ranges follow the 150-lesson syllabus. Lessons 1–15 are
+   playable in v2; the rest are honestly labelled locked. */
 const CHAPTERS = [
   {range:[1,8],title:"Ch 1 · Nature & Essence of Contract"},
   {range:[9,28],title:"Ch 2 · Offer & Acceptance"},
@@ -45,7 +45,7 @@ const CHAPTERS = [
   {range:[124,150],title:"Mastery Phase · AIRAC labs, essays, timed mocks"}
 ];
 
-/* ---------- DATA: Lessons 1–5 (playable) ---------- */
+/* ---------- DATA: Lessons 1–15 (playable) ---------- */
 const LESSONS = [
  {id:1,title:"Why Contract Law Exists",topic:"Nature of contract",skill:"Legal Knowledge",xp:40,
   body:["A contract is an agreement the law will enforce. Not every promise qualifies: your friend promising you a free lunch is a social promise; a shop agreeing to supply 100 bags of cement for a deposit is a bargain courts protect.",
@@ -88,6 +88,88 @@ const LESSONS = [
     options:["Creditor wins — Foakes v Beer applies fully","Creditor likely loses — Act 25 s.8(2) makes the waiver binding without fresh consideration","Debtor must pay GH₵200 extra","No contract ever existed"],
     answer:1,explain:"Act 25 s.8(2) displaces the English part-payment rule in Ghana. Always flag the statute."},
   source:"Contracts Act 1960 (Act 25), ss.8–10 (Ghana). English contrast: Foakes v Beer (1884) 9 App Cas 605."}
+,
+ {id:6,title:"Terms: Condition, Warranty & Innominate",topic:"Terms",skill:"Legal Knowledge",xp:50,
+  body:["A term is a promise inside the contract. A condition is a vital term — breach lets the innocent party terminate and claim damages. A warranty is minor — damages only, contract continues.",
+        "Innominate (intermediate) terms sit between: remedy depends on how serious the breach's consequences are (Hongkong Fir Shipping v Kawasaki, 1962).",
+        "Distinguish terms from mere representations (statements inducing the contract). Intention, importance, timing, expertise and writing help classify."],
+  check:{q:"A singer hired for a wedding fails to appear. The term is likely…",
+    options:["A warranty — damages only","A condition — the heart of the bargain; termination + damages","A representation","No term at all"],
+    answer:1,explain:"Performance was the essence. Breach of condition permits termination and damages."},
+  source:"Hongkong Fir Shipping Co v Kawasaki Kisen Kaisha [1962] 2 QB 26 (persuasive); general common-law classification taught in Ghana."},
+ {id:7,title:"Implied Terms & Exclusion Clauses",topic:"Terms",skill:"Legal Reasoning",xp:50,
+  body:["Terms may be implied by custom, by courts (business efficacy / officious bystander), or by statute. Ghana's Sale of Goods Act 1962 (Act 137) implies protections on description, sample, quality and fitness (ss.11–13).",
+        "Exclusion clauses try to limit liability. Courts construe them strictly (contra proferentem — against the party relying on them) and they must be properly incorporated by signature, notice or course of dealing.",
+        "Exam move: incorporation first, interpretation second, statute third."],
+  check:{q:"A tiny sign behind the counter, seen only after payment, says 'no liability for anything'. Best argument?",
+    options:["Binding — signs always bind","Possibly not incorporated: reasonable notice must come before/at contracting","Binding because it is written","Criminal"],
+    answer:1,explain:"Notice after the contract is too late. Incorporation timing is decisive."},
+  source:"Sale of Goods Act 1962 (Act 137), ss.11–13 (Ghana); incorporation principles from common law."},
+ {id:8,title:"Privity & Third Parties — Act 25 ss.5–6A",topic:"Privity",skill:"Legal Knowledge",xp:60,
+  body:["English privity: only parties to a contract can sue/be sued on it (Tweddle v Atkinson; Dunlop v Selfridge). A stranger generally cannot enforce a benefit promised for them.",
+        "Ghana reform: Contracts Act 1960 (Act 25) ss.5–6A give third parties enforceable rights in defined situations where a contract confers a benefit on them — do not apply English privity unmodified in Ghana.",
+        "Workarounds also exist: agency, assignment (Act 25 s.7), trusts, collateral contracts. Always check the statute first."],
+  check:{q:"A contracts with B: B will pay GH₵5,000 to A's daughter C. B refuses. In Ghana, C's position?",
+    options:["Hopeless — Tweddle ends it","Argue Act 25 ss.5–6A third-party rights; English privity is modified in Ghana","C must be 21","Only A can ever sue, statute irrelevant"],
+    answer:1,explain:"Flag the Ghana statutory modification before citing English privity."},
+  source:"Contracts Act 1960 (Act 25), ss.5–7 (Ghana); contrast Tweddle v Atkinson (1861), Dunlop v Selfridge [1915] AC 847."},
+ {id:9,title:"Mistake: When Agreement Is an Illusion",topic:"Mistake",skill:"Legal Reasoning",xp:50,
+  body:["Common mistake: both parties share a fundamental false assumption (e.g. subject matter already destroyed) — contract may be void. Mutual mistake: parties at cross-purposes. Unilateral mistake: one party mistaken, other knows/ought to know.",
+        "Raffles v Wichelhaus (1864): two ships named Peerless — no consensus, no contract. Smith v Hughes: mistake about quality usually does not void; objective agreement matters.",
+        "Mistake is narrow. Courts protect bargains; disappointment is not mistake."],
+  check:{q:"Both parties contract to sell a specific car, unknown to both already destroyed by fire. Likely…",
+    options:["Valid, buyer must pay","Void for common mistake — subject matter does not exist","Voidable for duress","Illegal"],
+    answer:1,explain:"Fundamental common mistake as to existence can void the contract."},
+  source:"Raffles v Wichelhaus (1864) 2 H&C 906; Smith v Hughes (1871) LR 6 QB 597 (persuasive common-law authorities)."},
+ {id:10,title:"Misrepresentation & Rescission",topic:"Misrepresentation",skill:"Legal Knowledge",xp:50,
+  body:["Misrepresentation = a false statement of fact that induces the contract. It may be fraudulent, negligent or innocent. Main remedy: rescission (unwind the contract) plus possible damages depending on type.",
+        "Silence is generally not misrepresentation, with exceptions (half-truths, changed circumstances, utmost good faith contracts). Opinion is not fact — unless the speaker has special knowledge.",
+        "Bars to rescission: affirmation, lapse of time, third-party rights, impossibility of restitution."],
+  check:{q:"Seller falsely states a used car's mileage, buyer relies and buys. Primary remedy to seek?",
+    options:["Specific performance","Rescission (and damages depending on type)","Nothing — buyer beware always","Imprisonment"],
+    answer:1,explain:"False fact + inducement → rescission; damages depend on fraud/negligence/innocence."},
+  source:"General common-law/equitable misrepresentation principles taught in Ghana; check lecturer's position on statutory overlays."},
+ {id:11,title:"Duress & Undue Influence",topic:"Duress & undue influence",skill:"Legal Reasoning",xp:50,
+  body:["Duress: illegitimate pressure (threats to person, goods, or economic duress) that vitiates consent — contract voidable. Lawful pressure (threatening to sue on a genuine claim) is usually not duress.",
+        "Undue influence: abuse of a relationship of trust/dominance (e.g. solicitor-client, parent-child presumptions; actual influence proved in other cases). Independent advice can rebut.",
+        "Both protect free consent. Remedy focus: rescission, subject to bars."],
+  check:{q:"'Sign this transfer or I will burn your shop tonight.' Signed. Contract is…",
+    options:["Fully binding","Voidable for duress — illegitimate threat","Void for mistake","A gift"],
+    answer:1,explain:"Threat to property/person = classic duress; consent not free."},
+  source:"Common-law/equitable duress and undue influence principles; apply Ghana court approach where available."},
+ {id:12,title:"Illegality: Contracts the Law Won't Touch",topic:"Illegality",skill:"Legal Knowledge",xp:50,
+  body:["Contracts illegal by statute or common law/public policy may be unenforceable: e.g. contracts to commit crimes, defraud revenue, or unreasonably restrain trade.",
+        "Courts ask: what does the statute intend? How serious/central is the illegality? Would enforcement harm public policy? Severance may save lawful parts in some cases.",
+        "Restraint of trade: reasonable restraints protecting legitimate interests may stand; unreasonable ones fall."],
+  check:{q:"A contract to smuggle goods past customs. A court will generally…",
+    options:["Enforce it","Refuse enforcement — illegal object/public policy","Award double damages","Rewrite it"],
+    answer:1,explain:"Courts will not assist an illegal bargain."},
+  source:"Common-law illegality/public policy principles; always check the specific Ghana statute involved."},
+ {id:13,title:"Discharge & Frustration — Act 25 ss.1–4",topic:"Discharge",skill:"Legal Knowledge",xp:60,
+  body:["Contracts end by performance, agreement, breach (termination), or frustration: a supervening event, without fault, making performance impossible/radically different (Taylor v Caldwell — hall destroyed by fire).",
+        "Ghana: Contracts Act 1960 (Act 25) ss.1–4 govern frustration consequences — money paid/benefits conferred are adjusted under the statute rather than left to harsh common-law loss-lies-where-it-falls rules.",
+        "Mere hardship, price rises or a bad bargain do NOT frustrate. Self-induced frustration is no excuse."],
+  check:{q:"A hall hired for a concert burns down before the event, neither party at fault. Analysis?",
+    options:["Hirer must still pay in full always","Frustration likely (Taylor v Caldwell); Act 25 ss.1–4 adjust money/benefits","Breach by hirer","Duress"],
+    answer:1,explain:"Destruction of subject matter frustrates; Ghana statute governs consequences."},
+  source:"Contracts Act 1960 (Act 25), ss.1–4 (Ghana); Taylor v Caldwell (1863) 3 B&S 826 (persuasive)."},
+ {id:14,title:"Remedies: Damages & Beyond",topic:"Remedies",skill:"Legal Writing",xp:60,
+  body:["Damages compensate loss caused by breach: expectation loss (put claimant where performance would have), subject to causation, remoteness (Hadley v Baxendale — loss arising naturally or in parties' contemplation) and mitigation.",
+        "Equitable remedies: specific performance (unique goods/land, discretionary), injunction, rescission. Liquidated damages clauses: genuine pre-estimate may stand; penalties may not.",
+        "Exam order: breach → causation → remoteness → mitigation → quantum → equitable alternatives."],
+  check:{q:"A supplier's late delivery causes ordinary lost profits, foreseeable by both. Damages?",
+    options:["Never for profit","Recoverable if causation/remoteness/mitigation satisfied (Hadley v Baxendale)","Automatic triple","Only if written"],
+    answer:1,explain:"Foreseeable expectation loss is the core damages claim."},
+  source:"Hadley v Baxendale (1854) 9 Ex 341 (persuasive); Ghana courts apply remoteness/mitigation principles."},
+ {id:15,title:"EXAM BOSS: Formation to Remedies",topic:"Exam boss",skill:"Examination Excellence",xp:100,
+  body:["Cumulative boss lesson. One problem, many doctrines: formation, terms, privity (Act 25 ss.5–6A), misrepresentation, frustration (ss.1–4), remedies.",
+        "Method: AIRAC per issue. English rule → Ghana modification → application → conclusion. Allocate minutes by marks; do not retell facts.",
+        "Pass this check to prove the first 15-lesson arc is exam-ready."],
+  check:{q:"Best structure for a multi-issue Ghana contract problem?",
+    options:["Retell facts, one conclusion","AIRAC per issue, flagging Act 25 modifications, remedies at the end","English law only","List every case you know"],
+    answer:1,explain:"Issue-by-issue AIRAC with Ghana statute flags is distinction structure."},
+  source:"Cumulative: Act 25 ss.1–10; formation/terms/vitiating factors/remedies common law as modified in Ghana."}
+
 ];
 
 /* ---------- DATA: Missions ----------
@@ -172,12 +254,50 @@ const MISSIONS = [
    {q:"Limb 2 (part-payment settlement)?",options:["Foakes v Beer: balance still due","Act 25 s.8(2): clear waiver binding","Debtor pays double","No analysis needed"],answer:1,explain:"Second Ghana departure. Pattern recognition wins boss fights."},
    {q:"Limb 3 (existing duty + bonus)?",options:["Automatically good consideration","Automatically bad","Act 25 s.9: MAY be sufficient — assess public policy/duress/practical benefit","Illegal per se"],answer:2,explain:"Nuance is the boss mechanic. 'May' requires argument."},
    {q:"Winning exam structure?",options:["English law only","Issue → English rule → Ghana modification → application → conclusion, per limb","Story retelling","One-line answer"],answer:1,explain:"AIRAC per issue, Ghana statute flagged. Distinction structure."}]}
+,
+ {id:"detective-terms",loc:"chambers",mode:"Legal Detective",title:"Condition or Warranty?",topic:"Terms",skill:"Legal Reasoning",xp:70,
+  story:"FICTIONAL: A bakery orders a custom oven 'delivered by 1 December for Christmas trade'. It arrives 20 December. The bakery wants to reject it and buy elsewhere.",
+  hints:["Was time of the essence?","Condition vs warranty decides termination.","Christmas trade purpose was made known."],
+  steps:[
+   {q:"Delivery date here is likely…",options:["A minor warranty","A condition — time was of the essence for Christmas trade","A representation","Irrelevant"],answer:1,explain:"Known seasonal purpose makes timely delivery vital."},
+   {q:"If condition breached, bakery may…",options:["Only claim damages","Terminate/reject and claim damages","Pay extra","Do nothing"],answer:1,explain:"Breach of condition permits termination + damages."},
+   {q:"If it were only a warranty…",options:["Terminate freely","Damages only, contract continues","Contract void","Criminal liability"],answer:1,explain:"Warranty breach does not end the contract."}]},
+ {id:"statute-privity",loc:"observatory",mode:"Statute Master",title:"Observatory: Act 25 ss.5–6A Privity",topic:"Privity",skill:"Legal Knowledge",xp:80,
+  story:"Statute file: Contracts Act 1960 (Act 25) ss.5–6A (third-party rights) and s.7 (assignment). English contrast: Tweddle v Atkinson, Dunlop v Selfridge.",
+  hints:["Ghana modified privity — statute first.","Assignment transfers rights; delegation is different.","Check who the benefit was intended for."],
+  steps:[
+   {q:"Third party clearly intended to benefit. Ghana approach?",options:["English privity bars all","Argue enforceable rights under Act 25 ss.5–6A","Only criminal remedy","Benefit is a gift automatically"],answer:1,explain:"Statutory modification is the exam point."},
+   {q:"Assignment under s.7 generally transfers…",options:["Contractual burdens freely","Benefits/rights (choses in action), not burdens without novation","Criminal liability","Land title automatically"],answer:1,explain:"Rights assignable; burdens need novation/consent."},
+   {q:"Best exam sentence?",options:["Privity is absolute","English privity (Tweddle/Dunlop) is modified in Ghana by Act 25 ss.5–6A","Third parties always win","Statutes never matter"],answer:1,explain:"Rule + Ghana modification + application."}]},
+ {id:"moot-frustration",loc:"moot",mode:"Moot Court",title:"Moot: The Burnt Hall",topic:"Discharge",skill:"Advocacy",xp:90,
+  story:"SIMULATION: You act for a promoter who paid a deposit for a hall destroyed by fire before the concert. Opponent: 'A contract is a contract — pay the balance.' Judge: 'Counsel, what does Act 25 say?'",
+  hints:["Taylor v Caldwell + Act 25 ss.1–4.","No fault, subject matter destroyed.","Statute adjusts money/benefits."],
+  steps:[
+   {q:"Answer to the judge?",options:["Ignore Act 25","'My Lord, frustration discharges the contract; Act 25 ss.1–4 govern adjustment of money paid and benefits conferred.'","'Fire is unfair.'","Sit down"],answer:1,explain:"Authority + statute + consequence in one answer."},
+   {q:"Opponent says price of alternative halls rose, so no frustration. Reply?",options:["Agree","Distinguish: destruction = impossibility; mere expense/hardship alone would not frustrate — this is destruction","Rise in price always frustrates","Change topic"],answer:1,explain:"Concede the limit, win on the facts."},
+   {q:"Closing line?",options:["We feel sad","No fault, no hall, no performance possible — discharged by frustration, money adjusted under Act 25","Pay us double","Hurry up"],answer:1,explain:"Elements + statute in one sentence."}]},
+ {id:"client-misrep",loc:"chambers",mode:"Client Simulator",title:"Client: The 'New' Machine",topic:"Misrepresentation",skill:"Legal Reasoning",xp:80,
+  story:"FICTIONAL CLIENT: 'The seller told me the machine was brand new and induced me to buy. It is refurbished and keeps breaking. I used it for two months after discovering the truth.'",
+  hints:["False statement of fact + inducement.","Rescission bars: affirmation/lapse.","Ask what was said, evidence, timing."],
+  steps:[
+   {q:"First advice point?",options:["No remedy ever","Potential misrepresentation — rescission/damages, but check bars","Sue for duress","Ignore it"],answer:1,explain:"Classify statement, inducement, then remedies/bars."},
+   {q:"Using it two months after discovery risks…",options:["Affirmation — may bar rescission","Automatic double damages","Frustration","Privity"],answer:0,explain:"Continued use after knowledge can affirm the contract."},
+   {q:"Evidence to gather?",options:["Advert, messages, invoice, expert report on condition","Seller's horoscope","Nothing","Only feelings"],answer:0,explain:"Prove statement, falsity, inducement, loss."}]},
+ {id:"tribunal-remedies",loc:"tribunal",mode:"Tribunal Boss",title:"BOSS II: Breach to Remedy",topic:"Remedies",skill:"Examination Excellence",xp:130,
+  story:"BOSS PROBLEM (FICTIONAL): Supplier breaches a delivery contract. Buyer loses ordinary foreseeable profits, claims an unforeseeable luxury loss, and sat idle instead of buying substitute goods.",
+  hints:["Hadley v Baxendale remoteness limbs.","Mitigation duty.","Expectation measure."],
+  steps:[
+   {q:"Ordinary foreseeable profits?",options:["Never recoverable","Recoverable subject to causation/mitigation","Automatic","Only nominal"],answer:1,explain:"First limb Hadley: arising naturally."},
+   {q:"Unforeseeable luxury loss?",options:["Recoverable always","Likely too remote unless in parties' contemplation","Triple damages","Specific performance"],answer:1,explain:"Second limb requires contemplation/special knowledge."},
+   {q:"Sitting idle instead of cover purchase?",options:["Increases damages","Failure to mitigate may reduce recoverable loss","Irrelevant","Creates illegality"],answer:1,explain:"Claimant must take reasonable steps to mitigate."},
+   {q:"Winning structure?",options:["Facts only","Breach → causation → remoteness → mitigation → quantum → equitable alternatives","English cases list","One line"],answer:1,explain:"Remedies AIRAC order."}]}
+
 ];
 
 /* ---------- STATE (saved in localStorage) ---------- */
 const SAVE_KEY = "lexforge-v1";
 let state = loadState();
-function defaultState(){return {name:"",xp:0,completed:{},lessons:{},skills:{},attempts:0,correct:0,totalQ:0,topics:{},revision:[],achievements:[],personality:"Professor",reducedMotion:false,largeText:false};}
+function defaultState(){return {name:"",xp:0,completed:{},lessons:{},skills:{},attempts:0,correct:0,totalQ:0,topics:{},revision:[],achievements:[],personality:"Professor",reducedMotion:false,largeText:false,daily:{},streak:0,lastDaily:"",leaderboardConsent:false};}
 function loadState(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)return Object.assign(defaultState(),JSON.parse(raw));}catch(e){}return defaultState();}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}updateHUD();}
 function rankFor(xp){let r=RANKS[0];for(const x of RANKS)if(xp>=x.xp)r=x;return r;}
@@ -207,11 +327,14 @@ function scheduleRevision(topic,ratio){
 const ACHIEVEMENTS=[
  {id:"first",icon:"🌱",name:"First Steps",test:s=>Object.keys(s.completed).length>=1},
  {id:"five",icon:"⚔️",name:"Five Missions Forged",test:s=>Object.keys(s.completed).length>=5},
- {id:"all",icon:"👑",name:"Nexus Champion (v1)",test:s=>Object.keys(s.completed).length>=MISSIONS.length},
+ {id:"all",icon:"👑",name:"Nexus Champion",test:s=>Object.keys(s.completed).length>=MISSIONS.length},
  {id:"lessons",icon:"🔥",name:"Forge Apprentice",test:s=>Object.keys(s.lessons).length>=5},
  {id:"xp500",icon:"⭐",name:"500 XP",test:s=>s.xp>=500},
  {id:"airac",icon:"✍️",name:"AIRAC Author",test:s=>!!s.completed["airac-arena"]},
- {id:"exam",icon:"🏰",name:"Citadel Survivor",test:s=>!!s.completed["exam-survival"]}
+ {id:"exam",icon:"🏰",name:"Citadel Survivor",test:s=>!!s.completed["exam-survival"]},
+ {id:"lessons15",icon:"🏆",name:"Forge Master I (15 lessons)",test:s=>Object.keys(s.lessons).length>=15},
+ {id:"daily3",icon:"📅",name:"3-Day Streak",test:s=>(s.streak||0)>=3},
+ {id:"xp1500",icon:"💎",name:"1,500 XP",test:s=>s.xp>=1500}
 ];
 function checkAchievements(){for(const a of ACHIEVEMENTS)if(a.test(state)&&!state.achievements.includes(a.id))state.achievements.push(a.id);}
 
@@ -249,7 +372,7 @@ function show(view){
   if(examTimer){clearInterval(examTimer);examTimer=null;}
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   document.getElementById("welcome").hidden=true;app.hidden=false;
-  ({nexus:viewNexus,campaign:viewCampaign,missions:viewMissions,dashboard:viewDashboard,revision:viewRevision,settings:viewSettings}[view]||viewNexus)();
+  ({nexus:viewNexus,campaign:viewCampaign,missions:viewMissions,dashboard:viewDashboard,revision:viewRevision,settings:viewSettings,leaderboard:viewLeaderboard,daily:viewDaily}[view]||viewNexus)();
   app.focus&&app.scrollIntoView({block:"start"});
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
@@ -268,23 +391,29 @@ function wireMissionButtons(scope){
 function viewNexus(){
   const done=Object.keys(state.completed).length;
   app.innerHTML=`<h2>🌌 Nexus City — City of Justice</h2>
-  <p class="lead">Welcome, <strong>${esc(state.name||"Guest")}</strong>. Rank: <strong>${rankFor(state.xp).name}</strong> · ${state.xp} XP · ${done}/${MISSIONS.length+2} v1 challenges completed. Choose a location — every door opens real content.</p>
+  <p class="lead">Welcome, <strong>${esc(state.name||"Guest")}</strong>. Rank: <strong>${rankFor(state.xp).name}</strong> · ${state.xp} XP · ${done}/${MISSIONS.length+2} challenges completed. Choose a location — every door opens real content.</p>
   <div class="progress" role="progressbar" aria-valuenow="${state.xp}" aria-label="XP progress"><div style="width:${Math.min(100,state.xp/10)}%"></div></div>
   <div class="grid three">${LOCATIONS.map(l=>{
     const ms=MISSIONS.filter(m=>m.loc===l.id);
-    const extra=l.id==="citadel"?" + AIRAC Arena + Examination Survival":l.id==="academy"?" + Lessons 1–5":"";
+    const extra=l.id==="citadel"?" + AIRAC Arena + Examination Survival":l.id==="academy"?" + Lessons 1–15":"";
     return `<article class="card"><div class="icon floaty" aria-hidden="true">${l.icon}</div><h3>${l.name}</h3>
     <span class="badge">${esc(l.purpose)}</span><p>${esc(l.desc)}</p>
     <p>${ms.length} mission(s)${extra}</p>
     <button class="btn primary" data-loc="${l.id}">Enter ${l.name.replace("The ","")}</button></article>`;}).join("")}
+  </div>
+  <div class="grid">
+    <article class="card highlight"><h3>📅 Daily Challenge</h3><p>One question a day. Streak: <strong>${state.streak||0} day(s)</strong>. ${state.lastDaily===todayKey()?"✅ Done today — come back tomorrow.":"Not done today yet."}</p><button class="btn gold" id="go-daily">Play daily challenge</button></article>
+    <article class="card highlight"><h3>🏆 Leaderboard</h3><p>Publish your XP score (with your consent) or view the board. Offline? Local fallback shows your score.</p><button class="btn primary" id="go-leaderboard">Open leaderboard</button></article>
   </div>`;
+  document.getElementById("go-daily").addEventListener("click",()=>show("daily"));
+  document.getElementById("go-leaderboard").addEventListener("click",()=>show("leaderboard"));
   app.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>viewLocation(b.dataset.loc)));
 }
 function viewLocation(id){
   const l=LOCATIONS.find(x=>x.id===id);
   const ms=MISSIONS.filter(m=>m.loc===id);
   let extra="";
-  if(id==="academy")extra=`<div class="card"><h3>🔥 Contract Forge lessons</h3><p>Lessons 1–5 playable now inside the 150-lesson campaign.</p><button class="btn gold" id="go-campaign">Open Contract Forge</button></div>`;
+  if(id==="academy")extra=`<div class="card"><h3>🔥 Contract Forge lessons</h3><p>Lessons 1–15 playable now inside the 150-lesson campaign.</p><button class="btn gold" id="go-campaign">Open Contract Forge</button></div>`;
   if(id==="citadel")extra=`<div class="grid">
     <article class="card"><span class="badge">AIRAC Arena</span><span class="badge gold">100 XP</span>${state.completed["airac-arena"]?'<span class="badge done">✓ Completed</span>':""}<h3>✍️ AIRAC Arena: The Shop Window</h3><p>Type a full AIRAC answer. Deterministic rubric: Area 10 · Issues 20 · Rules 25 · Application 35 · Conclusion 10.</p><button class="btn primary" id="go-airac">Enter AIRAC Arena</button></article>
     <article class="card"><span class="badge">Examination Survival</span><span class="badge gold">80 XP</span>${state.completed["exam-survival"]?'<span class="badge done">✓ Completed</span>':""}<h3>⏱️ Timed Examination</h3><p>5 questions, 2 minutes. Formation, offer, acceptance, consideration, Ghana statute.</p><button class="btn primary" id="go-exam">Start timed exam</button></article></div>`;
@@ -311,15 +440,15 @@ function viewMissions(){
 function viewCampaign(){
   const doneLessons=Object.keys(state.lessons).length;
   app.innerHTML=`<h2>🔥 Contract Forge — Ghanaian Law of Contract</h2>
-  <p class="lead">150-lesson architecture. <strong>Lessons 1–5 are playable in v1</strong> (${doneLessons}/5 done). Lessons 6–150 are honestly locked/coming — not faked. Source spine: Dowuona-Hammond (2011) + Contracts Act 1960 (Act 25).</p>
+  <p class="lead">150-lesson architecture. <strong>Lessons 1–15 are playable in v2</strong> (${doneLessons}/15 done). Lessons 16–150 are honestly locked/coming — not faked. Source spine: Dowuona-Hammond (2011) + Contracts Act 1960 (Act 25).</p>
   <div class="progress"><div style="width:${doneLessons/150*100}%"></div></div>
   ${CHAPTERS.map(ch=>{
     let chips="";
     for(let n=ch.range[0];n<=ch.range[1];n++){
-      const playable=n<=5, done=state.lessons[n];
+      const playable=n<=15, done=state.lessons[n];
       chips+=`<button class="chip ${playable?"playable":"locked"} ${done?"done":""}" ${playable?`data-lesson="${n}"`:"disabled"} aria-label="Lesson ${n}${playable?"":" locked, coming in a later version"}">${done?"✓ ":""}${n}${playable?"":" 🔒"}</button>`;
     }
-    return `<details ${ch.range[0]===1?"open":""}><summary>${esc(ch.title)} <span class="badge">Lessons ${ch.range[0]}–${ch.range[1]}</span>${ch.range[0]===1?'<span class="badge done">1–5 playable</span>':'<span class="badge gold">coming</span>'}</summary><div class="lesson-chips">${chips}</div></details>`;
+    return `<details ${ch.range[0]===1?"open":""}><summary>${esc(ch.title)} <span class="badge">Lessons ${ch.range[0]}–${ch.range[1]}</span>${ch.range[0]===1?'<span class="badge done">1–15 playable</span>':'<span class="badge gold">coming</span>'}</summary><div class="lesson-chips">${chips}</div></details>`;
   }).join("")}
   <div class="grid">${LESSONS.map(l=>`<article class="card"><span class="badge">Lesson ${l.id}</span><span class="badge gold">${l.xp} XP</span>${state.lessons[l.id]?'<span class="badge done">✓ Done</span>':""}<h3>${esc(l.title)}</h3><p>${esc(l.topic)}</p><button class="btn primary" data-lesson="${l.id}">${state.lessons[l.id]?"Review lesson":"Play lesson"}</button></article>`).join("")}</div>`;
   app.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>playLesson(+b.dataset.lesson)));
@@ -344,8 +473,8 @@ function playLesson(id){
     const first=!state.lessons[l.id];
     if(first){state.lessons[l.id]=true;award(ok?l.xp:Math.round(l.xp/2),l.skill,l.topic,ok?1:0,1);}
     document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><strong>${ok?"✅ Correct":"❌ Not quite — misconception check"}</strong><p>${esc(l.check.explain)}</p><p>${first?`+${ok?l.xp:Math.round(l.xp/2)} XP · revision scheduled for “${esc(l.topic)}”.`:"Review complete (XP already earned for this lesson)."}</p></div>
-    <div class="row">${id<5?`<button class="btn primary" id="next-lesson">Next lesson →</button>`:`<button class="btn primary" id="next-lesson">Back to campaign</button>`}<button class="btn" id="to-nexus">Nexus City</button></div>`;
-    document.getElementById("next-lesson").addEventListener("click",()=>id<5?playLesson(id+1):show("campaign"));
+    <div class="row">${id<15?`<button class="btn primary" id="next-lesson">Next lesson →</button>`:`<button class="btn primary" id="next-lesson">Back to campaign</button>`}<button class="btn" id="to-nexus">Nexus City</button></div>`;
+    document.getElementById("next-lesson").addEventListener("click",()=>id<15?playLesson(id+1):show("campaign"));
     document.getElementById("to-nexus").addEventListener("click",()=>show("nexus"));
   }));
 }
@@ -453,7 +582,7 @@ function playAIRAC(){
     ${row("Conclusion",s.conclusion,10,"End with clear advice: likely no contract.")}
     </table>
     <details><summary>Compare with model answer</summary><p>${esc(AIRAC.model)}</p></details>
-    <p class="fine">Honest limit: v1 marking is keyword/structure-based, not human/AI marking. Use it for structure training; verify law from sources.</p></div>
+    <p class="fine">Honest limit: marking is keyword/structure-based, not human/AI marking. Use it for structure training; verify law from sources.</p></div>
     <div class="row"><button class="btn primary" id="retry">Rewrite answer</button><button class="btn gold" id="nexus2">Nexus City</button></div>`;
     document.getElementById("retry").addEventListener("click",playAIRAC);
     document.getElementById("nexus2").addEventListener("click",()=>show("nexus"));
@@ -480,7 +609,7 @@ function playExam(){
     <div class="stat"><b>${first?earned:0}</b>XP earned</div>
     <div class="stat"><b>${state.xp}</b>Total XP</div>
     <div class="stat"><b>${rankFor(state.xp).name}</b>Rank</div></div>
-    <p>${esc(reason)} ${score>=4?"Citadel-grade. Keep the speed + accuracy combo.":score>=3?"Passing form. Review misses in Revision.":"The Citadel is strict — review Lessons 1–5, then retry."}</p>
+    <p>${esc(reason)} ${score>=4?"Citadel-grade. Keep the speed + accuracy combo.":score>=3?"Passing form. Review misses in Revision.":"The Citadel is strict — review Lessons 1–15, then retry."}</p>
     <div class="row"><button class="btn primary" id="retry">Retry exam</button><button class="btn gold" id="nexus3">Nexus City</button></div></div>`;
     document.getElementById("retry").addEventListener("click",playExam);
     document.getElementById("nexus3").addEventListener("click",()=>show("nexus"));
@@ -516,11 +645,11 @@ function viewDashboard(){
   const weak=Object.entries(state.topics).map(([t,v])=>({t,pct:v.total?Math.round(v.correct/v.total*100):0,n:v.total}))
     .sort((a,b)=>a.pct-b.pct).slice(0,5);
   app.innerHTML=`<h2>📊 Dashboard — ${esc(state.name||"Guest")}</h2>
-  <p class="lead">Rank <strong>${rankFor(state.xp).name}</strong>${nr?` · ${nr.xp-state.xp} XP to ${nr.name}`:" · maximum v1 rank reached 👑"} <span class="fine">(fictional game rank, not a qualification)</span></p>
+  <p class="lead">Rank <strong>${rankFor(state.xp).name}</strong>${nr?` · ${nr.xp-state.xp} XP to ${nr.name}`:" · maximum rank reached 👑"} <span class="fine">(fictional game rank, not a qualification)</span></p>
   <div class="kv">
     <div class="card stat"><b>${state.xp}</b>Total XP</div>
     <div class="card stat"><b>${Object.keys(state.completed).length}/${MISSIONS.length+2}</b>Challenges done</div>
-    <div class="card stat"><b>${Object.keys(state.lessons).length}/5</b>Lessons done (of 150)</div>
+    <div class="card stat"><b>${Object.keys(state.lessons).length}/15</b>Lessons done (of 150)</div>
     <div class="card stat"><b>${acc}%</b>Accuracy (${state.correct}/${state.totalQ})</div>
   </div>
   <div class="grid"><article class="card"><h3>🌳 Skill tree</h3>
@@ -589,6 +718,104 @@ function viewSettings(){
   document.getElementById("reset").addEventListener("click",()=>{
     if(confirm("Reset ALL Lexforge progress on this device?")){state=defaultState();save();show("nexus");}
   });
+}
+
+
+/* ---------- DAILY CHALLENGE (one question per calendar day) ---------- */
+const DAILY_QS=[
+ {q:"Act 25 s.8(1): promise to keep an offer open, unpaid — Ghana?",options:["Unbinding","Binding despite no consideration","Binding only if written","Illegal"],answer:1,explain:"s.8(1) Ghana departure from English law.",topic:"Consideration"},
+ {q:"Shelf display is generally…",options:["Offer","Invitation to treat","Acceptance","Warranty"],answer:1,explain:"Boots principle.",topic:"Invitation to treat"},
+ {q:"Counter-offer effect?",options:["Keeps offer alive","Destroys original offer","Creates contract","Doubles price"],answer:1,explain:"Hyde v Wrench.",topic:"Acceptance"},
+ {q:"Privity in Ghana is modified by…",options:["Act 25 ss.5–6A","Nothing","Custom only","Tax law"],answer:0,explain:"Third-party rights under Act 25.",topic:"Privity"},
+ {q:"Frustration consequences in Ghana: which sections?",options:["Act 25 ss.1–4","Act 25 s.17 only","Constitution Art.1","Act 137 s.8"],answer:0,explain:"ss.1–4 adjust money/benefits.",topic:"Discharge"},
+ {q:"Breach of condition allows…",options:["Damages only","Termination + damages","Nothing","Imprisonment"],answer:1,explain:"Condition = vital term.",topic:"Terms"},
+ {q:"Hadley v Baxendale is about…",options:["Remoteness of damages","Offer","Capacity","Illegality"],answer:0,explain:"Foreseeability/contemplation limits damages.",topic:"Remedies"},
+ {q:"False statement of fact inducing a contract = ?",options:["Duress","Misrepresentation","Frustration","Privity"],answer:1,explain:"Rescission/damages may follow.",topic:"Misrepresentation"},
+ {q:"Illegitimate threat vitiating consent = ?",options:["Mistake","Duress","Warranty","Assignment"],answer:1,explain:"Contract voidable for duress.",topic:"Duress & undue influence"},
+ {q:"Constitution Art.1: inconsistent law is…",options:["Valid","Void to extent of inconsistency","Supreme","Advisory"],answer:1,explain:"Constitutional supremacy.",topic:"Constitutional supremacy"}
+];
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function dailyQuestion(){
+  const key=todayKey();let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;
+  return DAILY_QS[h%DAILY_QS.length];
+}
+function viewDaily(){
+  const key=todayKey(),q=dailyQuestion(),done=state.daily&&state.daily[key];
+  app.innerHTML=`<h2>📅 Daily Challenge — ${key}</h2>
+  <p class="lead">Streak: <strong>${state.streak||0} day(s)</strong> 🔥 One question, 30 XP for correct, 10 XP for attempting. Topic: ${esc(q.topic)}.</p>
+  <div class="card"><p><strong>${esc(q.q)}</strong></p>
+  <div id="opts">${q.options.map((o,i)=>`<button class="option" data-i="${i}" ${done?"disabled":""}>${"ABCD"[i]}. ${esc(o)}</button>`).join("")}</div>
+  <div id="fb">${done?`<div class="feedback good">✅ Already completed today. ${esc(q.explain)} Come back tomorrow to extend your streak.</div>`:""}</div></div>
+  <div class="row"><button class="btn primary" id="d-nexus">Nexus City</button><button class="btn gold" id="d-board">Leaderboard</button></div>`;
+  document.getElementById("d-nexus").addEventListener("click",()=>show("nexus"));
+  document.getElementById("d-board").addEventListener("click",()=>show("leaderboard"));
+  if(done)return;
+  let answered=false;
+  app.querySelectorAll("#opts .option").forEach(btn=>btn.addEventListener("click",()=>{
+    if(answered)return;answered=true;
+    const i=+btn.dataset.i,ok=i===q.answer;
+    app.querySelectorAll("#opts .option").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+    // Streak: consecutive calendar days
+    const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    state.streak=(state.lastDaily===yesterday)?(state.streak||0)+1:1;
+    state.lastDaily=key;state.daily=state.daily||{};state.daily[key]=true;
+    award(ok?30:10,"Examination Excellence",q.topic,ok?1:0,1);
+    document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><strong>${ok?"✅ Correct +30 XP":"❌ +10 XP for attempting"}</strong><p>${esc(q.explain)}</p><p>Streak: ${state.streak} day(s) 🔥</p></div>`;
+  }));
+}
+
+/* ---------- LEADERBOARD (Netlify Functions API + offline fallback) ----------
+   POST /api/score {name,xp,rank} · GET /api/leaderboard -> {scores:[...]}
+   Consent first: nothing is published without ticking the box. */
+async function apiFetch(path,opts){
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),6000);
+  try{const r=await fetch(path,Object.assign({signal:ctrl.signal},opts||{}));
+    if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}
+  finally{clearTimeout(t);}
+}
+function viewLeaderboard(){
+  app.innerHTML=`<h2>🏆 Leaderboard — Tribunal of Champions</h2>
+  <p class="lead">Your score: <strong>${esc(state.name||"Guest")} · ${state.xp} XP · ${rankFor(state.xp).name}</strong></p>
+  <div class="card">
+    <p><label><input type="checkbox" id="lb-consent" ${state.leaderboardConsent?"checked":""}> I consent to publish my advocate name, XP and rank on the public leaderboard.</label></p>
+    <div class="row"><button class="btn gold" id="lb-publish">⬆ Publish my score</button>
+    <button class="btn primary" id="lb-refresh">↻ Refresh board</button></div>
+    <div id="lb-status" aria-live="polite"></div>
+    <div id="lb-board"><p class="fine">Loading board…</p></div>
+    <p class="fine">Privacy: only name/XP/rank are sent, only when you publish. Server store is in-memory in v2 and may reset — your device progress is the master record.</p>
+  </div>`;
+  const status=document.getElementById("lb-status"),board=document.getElementById("lb-board");
+  function localFallback(msg){
+    board.innerHTML=`<div class="feedback bad"><strong>Offline / API unavailable.</strong><p>${esc(msg)}</p></div>
+    <table><tr><th>#</th><th>Advocate</th><th>XP</th><th>Rank</th></tr>
+    <tr><td>1</td><td>${esc(state.name||"Guest")} (you, local)</td><td>${state.xp}</td><td>${rankFor(state.xp).name}</td></tr></table>`;
+  }
+  async function load(){
+    board.innerHTML=`<p class="fine">Loading board…</p>`;
+    try{
+      const data=await apiFetch("/api/leaderboard");
+      const scores=Array.isArray(data.scores)?data.scores:[];
+      if(!scores.length){board.innerHTML=`<p>No published scores yet. Be the first champion. 👑</p>`;return;}
+      board.innerHTML=`<table><tr><th>#</th><th>Advocate</th><th>XP</th><th>Rank</th></tr>
+      ${scores.map((x,i)=>`<tr class="${i===0?"champion":""}"><td>${i===0?"👑":i+1}</td><td>${esc(x.name||"Anonymous")}</td><td>${Number(x.xp)||0}</td><td>${esc(x.rank||"")}</td></tr>`).join("")}</table>`;
+    }catch(e){localFallback("Could not reach /api/leaderboard ("+e.message+"). Showing your local score instead — progress is safe on this device.");}
+  }
+  document.getElementById("lb-refresh").addEventListener("click",load);
+  document.getElementById("lb-publish").addEventListener("click",async()=>{
+    const consent=document.getElementById("lb-consent").checked;
+    state.leaderboardConsent=consent;save();
+    if(!consent){status.innerHTML=`<div class="feedback bad">Tick the consent box first — nothing was published.</div>`;return;}
+    status.innerHTML=`<p class="fine">Publishing…</p>`;
+    try{
+      await apiFetch("/api/score",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:(state.name||"Guest").slice(0,40),xp:state.xp,rank:rankFor(state.xp).name})});
+      status.innerHTML=`<div class="feedback good">✅ Score published. Refreshing board…</div>`;load();
+    }catch(e){
+      status.innerHTML=`<div class="feedback bad"><strong>Publish failed (offline/API).</strong><p>${esc(e.message)} — your XP is safe locally; try again when online.</p></div>`;
+      localFallback("Publish could not reach the server.");
+    }
+  });
+  load();
 }
 
 /* ---------- ENTRY ---------- */

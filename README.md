@@ -1,4 +1,4 @@
-# LEXFORGE: The Jurisverse — MVP v1
+# LEXFORGE: The Jurisverse — v2
 
 Futuristic Ghanaian legal-education game. **Think Like a Lawyer. Argue Like an Advocate. Master the Law.**
 
@@ -40,7 +40,7 @@ Accounts already created: GitHub **QuicksilverrHQ**, Vercel team **QuicksilverHQ
 
 - Welcome/entry screen, guest play, player name, progress in `localStorage`
 - **Nexus City map**: 8 locations (Academy, Judicial Archive, Statute Observatory, Moot Court Arena, Chambers, Examination Citadel, Ethics Institute, Tribunal of Champions), each opening real missions/features
-- **Contract Forge**: full 150-lesson architecture (14 chapter blocks); **Lessons 1–5 playable** (nature of contract, offer, invitation to treat, acceptance, consideration incl. Contracts Act 1960 (Act 25) ss.8–10). Lessons 6–150 honestly locked/coming
+- **Contract Forge**: full 150-lesson architecture (14 chapter blocks); **Lessons 1–15 playable** (nature of contract, offer, invitation to treat, acceptance, consideration incl. Contracts Act 1960 (Act 25) ss.8–10). Lessons 6–150 honestly locked/coming
 - **11 story missions** across Legal Detective, Case Law Hunter (Carlill, Boots, Fisher v Bell, Hyde v Wrench — real citations), Statute Master (Act 25; Constitution Art. 1), Moot Court (branching judge questions), Client Simulator, Negotiation Lab, Ethics, Tribunal boss
 - **AIRAC Arena**: typed answer, deterministic rubric /100 (Area 10, Issues 20, Rules 25, Application 35, Conclusion 10), model-answer comparison
 - **Examination Survival**: 5 questions, 2-minute countdown
@@ -54,7 +54,7 @@ Accounts already created: GitHub **QuicksilverrHQ**, Vercel team **QuicksilverHQ
 ## Honest limitations
 
 - AIRAC marking is keyword/structure-based (deterministic), not human/AI marking.
-- Only Lessons 1–5 of 150 have content; the rest is architecture.
+- Only Lessons 1–15 of 150 have content; the rest is architecture.
 - Progress is per-device (localStorage); no accounts/cloud sync/leaderboards yet.
 - English common-law cases are persuasive in Ghana; Ghana statute prevails — the game teaches that distinction, but always verify current law (GhaLII / official sources).
 
@@ -73,3 +73,9 @@ Accounts already created: GitHub **QuicksilverrHQ**, Vercel team **QuicksilverHQ
 | `styles.css` | Mobile-first futuristic theme, accessibility |
 | `app.js` | Data (lessons/missions), state, screens, game logic — commented for learning |
 | `README.md` | This file |
+
+## v2 additions (2026-12-25)
+- Contract lessons 6–15 playable (terms, privity Act 25 ss.5–6A, mistake, misrepresentation, duress/undue influence, illegality, discharge/frustration ss.1–4, remedies, exam boss).
+- 5 new missions (16 total) + AIRAC Arena + timed exam.
+- Daily Challenge with streaks; Leaderboard screen POSTs to /api/score and GETs /api/leaderboard (consent-gated, offline fallback).
+- Visual polish. Lessons 16–150 remain locked/coming.
